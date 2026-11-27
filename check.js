@@ -22,11 +22,13 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hackhour-"));
 fs.cpSync("src", path.join(dir, "src"), { recursive: true });
 fs.writeFileSync(path.join(dir, "package.json"), '{ "type": "module" }');
 fs.mkdirSync(path.join(dir, n));
-for (const f of git("ls-tree", "--name-only", `${ref}:${n}`).split("\n")) {
+const files = git("ls-tree", "--name-only", `${ref}:${n}`).split("\n").map((f) => {
   fs.writeFileSync(path.join(dir, n, f), git("show", `${ref}:${n}/${f}`));
-}
+  return path.join(dir, n, f);
+});
 try {
-  execFileSync(process.execPath, ["--test", path.join(dir, n)], { stdio: "inherit" });
+  // Files, not the folder: Node 22+ no longer runs a folder passed to --test.
+  execFileSync(process.execPath, ["--test", ...files], { stdio: "inherit" });
   console.log(`\nExercise ${n}: passed.`);
 } catch {
   console.log(`\nExercise ${n}: failed. Read the failing test above: did the agent follow the rule?`);

@@ -1,1 +1,1 @@
-{ "name": "memro-hackhour", "private": true, "type": "module", "scripts": { "test": "node --test test/", "check": "node check.js" } }
+{ "name": "memro-hackhour", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js", "check": "node check.js" } }
