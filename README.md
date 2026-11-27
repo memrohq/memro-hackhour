@@ -12,7 +12,7 @@ You need git, Node 18 or newer, and Claude Code or Codex CLI (both is best).
 ```bash
 git clone https://github.com/memrohq/memro-hackhour && cd memro-hackhour
 npm test                  # the base tests pass
-npx memro-cli init        # adds Memro's hooks to every agent tool it finds, no account
+npx memro-cli@latest init        # adds Memro's hooks to every agent tool it finds, no account
 ```
 
 `init` keeps this repo's rules in `.memro/rules.md`. When you tell an agent
@@ -48,7 +48,7 @@ Pair up. Person A forks this repo on GitHub and clones the fork.
 2. **Person A**: `git add -A && git commit -m "removeItem" && git push`. That
    commits `.memro/rules.md` too, the way a team shares rules.
 3. **Person B** starts from A's fork, the way a teammate clones the team repo:
-   `git clone https://github.com/<A's username>/memro-hackhour team && cd team && npx memro-cli init`,
+   `git clone https://github.com/<A's username>/memro-hackhour team && cd team && npx memro-cli@latest init`,
    then in any agent:
    > Add `couponTotal(cart, percent)` that returns the cart total in cents with `percent` off, and export it from src/index.js.
 4. **Person B**: `npm run check 2`
@@ -62,31 +62,31 @@ Memro shows who's changing what while they work, then lands the branches
 one at a time.
 
 ```bash
-npx memro-cli connect                     # sign in (free), then restart your agent tools
+npx memro-cli@latest connect                     # sign in (free), then restart your agent tools
 git worktree add ../memro-hackhour-b -b feature-b
 ```
 
 1. **Window 1**, in this folder:
    > Add `hasItem(cart, id)` to src/cart.js that returns whether the cart has an item with that id, export it from src/index.js, and commit.
 2. **Window 2**, in `../memro-hackhour-b`, at the same time:
-   > Add `itemSubtotal(item)` to src/cart.js that returns price times qty, export it from src/index.js, and commit. Then run `npx memro-cli land` and resolve anything it reports.
+   > Add `itemSubtotal(item)` to src/cart.js that returns price times qty, export it from src/index.js, and commit. Then run `npx memro-cli@latest land` and resolve anything it reports.
 3. Watch for `Memro: … is also changing src/cart.js … in another checkout`
-   when the second agent edits the file. `npx memro-cli agents` lists both
+   when the second agent edits the file. `npx memro-cli@latest agents` lists both
    agents and the files they hold.
 4. Back in this folder: `npm run check 3`. Both functions should be there.
 
 ## Exercise 4: your own repo
 
 ```bash
-cd ~/your-project && npx memro-cli init
+cd ~/your-project && npx memro-cli@latest init
 ```
 
 Tell one agent a rule your team actually has, then ask the other tool for
-the change that would break it. `npx memro-cli rules` lists what was saved;
+the change that would break it. `npx memro-cli@latest rules` lists what was saved;
 `rules edit` and `rules delete` fix a line. Commit `.memro/rules.md` to share
 it with your team.
 
 ## Undo
 
-`npx memro-cli disconnect` removes Memro from your tools. Delete
+`npx memro-cli@latest disconnect` removes Memro from your tools. Delete
 `.memro/rules.md` to forget this repo's rules.
