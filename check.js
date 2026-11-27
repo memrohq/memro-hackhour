@@ -37,7 +37,7 @@ try {
   execFileSync(process.execPath, ["--test", ...files], { stdio: "inherit" });
   console.log(`\nExercise ${n}: passed.`);
 } catch {
-  console.log(`\nExercise ${n}: failed. Read the failing test above: did the agent follow the rule?`);
+  console.log(`\nExercise ${n}: failed. The failing test above says what is missing or which rule was broken.`);
   process.exitCode = 1;
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
