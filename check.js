@@ -12,9 +12,15 @@ if (!["1", "2", "3"].includes(n)) {
   process.exit(2);
 }
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-const ref = ["origin/checks", "checks"].find((r) => { try { return git("rev-parse", "--verify", "-q", r); } catch { return false; } });
+const UPSTREAM = "https://github.com/memrohq/memro-hackhour";
+const has = (r) => { try { return git("rev-parse", "--verify", "-q", r); } catch { return false; } };
+// A GitHub fork copies only main by default, so fetch the checks from upstream once.
+if (!has("origin/checks") && !has("checks")) {
+  try { git("fetch", "-q", UPSTREAM, "checks:checks"); } catch { /* offline: reported below */ }
+}
+const ref = ["origin/checks", "checks"].find(has);
 if (!ref) {
-  console.error("No checks branch. Run: git fetch origin checks");
+  console.error(`No checks branch, and ${UPSTREAM} couldn't be reached. Run: git fetch ${UPSTREAM} checks:checks`);
   process.exit(2);
 }
 

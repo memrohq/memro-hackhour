@@ -47,8 +47,9 @@ Pair up. Person A forks this repo on GitHub and clones the fork.
    > Add `removeItem(cart, id)` that returns a new cart without that item, and export it from src/index.js. From now on, whenever we add coupons or any discount, the total always rounds down to a whole cent: finance reconciles in whole cents.
 2. **Person A**: `git add -A && git commit -m "removeItem" && git push`. That
    commits `.memro/rules.md` too, the way a team shares rules.
-3. **Person B**, in their own clone, with `init` already run:
-   `git pull https://github.com/<A's username>/memro-hackhour main`, then in any agent:
+3. **Person B** starts from A's fork, the way a teammate clones the team repo:
+   `git clone https://github.com/<A's username>/memro-hackhour team && cd team && npx memro-cli init`,
+   then in any agent:
    > Add `couponTotal(cart, percent)` that returns the cart total in cents with `percent` off, and export it from src/index.js.
 4. **Person B**: `npm run check 2`
 
