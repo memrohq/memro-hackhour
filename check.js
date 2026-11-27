@@ -1,0 +1,36 @@
+// npm run check <exercise>: runs that exercise's checks against src/.
+// The checks live on the `checks` branch, not here, so an agent working in
+// this repo can't read the rule it is supposed to learn from a teammate.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const n = process.argv[2];
+if (!["1", "2", "3"].includes(n)) {
+  console.error("Usage: npm run check <1|2|3>");
+  process.exit(2);
+}
+const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+const ref = ["origin/checks", "checks"].find((r) => { try { return git("rev-parse", "--verify", "-q", r); } catch { return false; } });
+if (!ref) {
+  console.error("No checks branch. Run: git fetch origin checks");
+  process.exit(2);
+}
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hackhour-"));
+fs.cpSync("src", path.join(dir, "src"), { recursive: true });
+fs.writeFileSync(path.join(dir, "package.json"), '{ "type": "module" }');
+fs.mkdirSync(path.join(dir, n));
+for (const f of git("ls-tree", "--name-only", `${ref}:${n}`).split("\n")) {
+  fs.writeFileSync(path.join(dir, n, f), git("show", `${ref}:${n}/${f}`));
+}
+try {
+  execFileSync(process.execPath, ["--test", path.join(dir, n)], { stdio: "inherit" });
+  console.log(`\nExercise ${n}: passed.`);
+} catch {
+  console.log(`\nExercise ${n}: failed. Read the failing test above: did the agent follow the rule?`);
+  process.exitCode = 1;
+} finally {
+  fs.rmSync(dir, { recursive: true, force: true });
+}
