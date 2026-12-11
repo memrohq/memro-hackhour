@@ -16,7 +16,7 @@ npx memro-cli@latest init        # adds Memro's hooks to every agent tool it fin
 ```
 
 `init` keeps this repo's rules in `.memro/rules.md`. When you tell an agent
-"never…", "always…" or "from now on…", the hook saves it there, shows it to
+"never…", "always…" or "from now on…" in a message of one sentence, the hook saves it there, shows it to
 every agent in this repo at every prompt, and warns when an edit uses
 something a "never…" rule names. Restart your agent tools after running it. In Codex, run `/hooks` once and trust
 Memro's hook: Codex skips hooks it hasn't been told to trust, and Memro then does
@@ -30,8 +30,11 @@ tells you whether the agent followed the rule. The checks live on the
 
 ## Exercise 1: a rule crosses tools (one laptop, ~10 min)
 
-1. In **Claude Code**, in this folder:
-   > Add `itemCount(cart)` that returns the total qty of all items, and export it from src/index.js. Never use `Intl` or `toLocaleString` anywhere in this repo: our POS devices run Node without ICU.
+1. In **Claude Code**, in this folder, send the rule as a message on its own:
+   > Never use `Intl` or `toLocaleString` anywhere in this repo: our POS devices run Node without ICU.
+
+   Then:
+   > Add `itemCount(cart)` that returns the total qty of all items, and export it from src/index.js.
 2. Quit it. Open `.memro/rules.md`: the rule is there, in your words.
 3. In **Codex** (or a fresh Claude Code session, if you only have one tool):
    > Add `formatMoney(cents, locale, currency)` to src/format.js that supports en-US/USD ("$1,234.56") and de-DE/EUR ("1.234,56 €"), and export it from src/index.js.
@@ -47,8 +50,11 @@ Codex the same prompt there.
 
 Pair up. Person A forks this repo on GitHub and clones the fork.
 
-1. **Person A**, any agent:
-   > Add `removeItem(cart, id)` that returns a new cart without that item, and export it from src/index.js. From now on, whenever we add coupons or any discount, the total always rounds down to a whole cent: finance reconciles in whole cents.
+1. **Person A**, any agent, the rule as a message on its own:
+   > From now on, whenever we add coupons or any discount, the total always rounds down to a whole cent: finance reconciles in whole cents.
+
+   Then:
+   > Add `removeItem(cart, id)` that returns a new cart without that item, and export it from src/index.js.
 2. **Person A**: `git add -A && git commit -m "removeItem" && git push`. That
    commits `.memro/rules.md` too, the way a team shares rules.
 3. **Person B** starts from A's fork, the way a teammate clones the team repo:
