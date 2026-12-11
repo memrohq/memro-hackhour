@@ -71,6 +71,9 @@ Two agents on separate branches don't see each other until merge time.
 Memro shows who's changing what while they work, then lands the branches
 one at a time.
 
+Quit the agents from the earlier exercises first: an agent still open in a
+folder owns it, and Memro asks before another agent commits there.
+
 ```bash
 npx memro-cli@latest connect                     # sign in (free), then restart your agent tools
 git worktree add ../memro-hackhour-b -b feature-b
